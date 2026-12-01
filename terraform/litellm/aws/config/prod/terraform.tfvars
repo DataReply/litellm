@@ -260,7 +260,7 @@ proxy_config = {
         guardrail            = "headroom"
         mode                 = "pre_call"
         api_base             = "http://127.0.0.1:8787"
-        default_on           = true
+        default_on           = false
         unreachable_fallback = "fail_open"
       }
     }
