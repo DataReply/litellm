@@ -8621,55 +8621,26 @@ async def test_saml_callback_blocked_when_admin_ui_disabled():
 
 
 @pytest.mark.asyncio
-async def test_saml_callback_enforces_free_sso_user_limit_after_validation():
-    """An IdP-initiated assertion must not bypass the >5 free-SSO-user Enterprise gate
-    that /sso/key/generate enforces; the ACS re-checks it after validating the assertion,
-    so the entitlement DB query never runs on unvalidated input."""
-    from litellm.proxy._types import ProxyException
-    from litellm.proxy.management_endpoints.types import CustomOpenID
-    from litellm.proxy.management_endpoints.ui_sso import saml_callback
+async def test_google_login_does_not_cap_sso_users_without_license():
+    """SSO login must work for any number of users without an Enterprise license."""
+    from litellm.proxy.management_endpoints.ui_sso import google_login
 
-    call_order: list[str] = []
+    count_billable_users = AsyncMock(return_value=100)
+    sentinel_response = object()
 
-    async def _fake_handle_acs(**kwargs):
-        call_order.append("validate")
-        return CustomOpenID(
-            id="dana@litellm.ai",
-            email="dana@litellm.ai",
-            first_name=None,
-            last_name=None,
-            display_name="dana",
-            picture=None,
-            provider="saml",
-            team_ids=[],
-            user_role=None,
-        )
-
-    async def _fake_count_billable_users():
-        call_order.append("count")
-        return 6
-
-    async def _stream():
-        yield b"SAMLResponse=signed-response"
-
-    request_double = SimpleNamespace(cookies={}, headers={}, stream=_stream)
-
-    with patch.dict(os.environ, {"DISABLE_ADMIN_UI": "false"}), patch(
+    with patch.dict(os.environ, {"GENERIC_CLIENT_ID": "cognito-client", "DISABLE_ADMIN_UI": "false"}), patch(
         "litellm.proxy.proxy_server.premium_user", False
     ), patch("litellm.proxy.proxy_server.prisma_client", MagicMock()), patch(
-        "litellm.proxy.proxy_server.master_key", MASTER_KEY
-    ), patch(
-        "litellm.proxy.management_endpoints.sso.saml_sso.SAMLAuthHandler.handle_acs",
-        new=_fake_handle_acs,
-    ), patch(
         "litellm.repositories.user_repository.UserRepository.count_billable_users",
-        new=AsyncMock(side_effect=_fake_count_billable_users),
+        new=count_billable_users,
+    ), patch(
+        "litellm.proxy.management_endpoints.ui_sso.show_missing_vars_in_env",
+        return_value=sentinel_response,
     ):
-        with pytest.raises(ProxyException) as exc:
-            await saml_callback(request_double)
+        result = await google_login(MagicMock())
 
-    assert str(exc.value.code) == "403"
-    assert call_order == ["validate", "count"]
+    assert result is sentinel_response
+    count_billable_users.assert_not_awaited()
 
 
 @pytest.mark.asyncio
