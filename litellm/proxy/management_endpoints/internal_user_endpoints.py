@@ -631,7 +631,6 @@ async def new_user(
             owner_email=data.user_email,
             fallback_email=user_api_key_dict.user_email,
         )
-        await _hash_password_in_dict(data_json)
         # Persist the requested grants as their own row and link it, mirroring key/team creation.
         # generate_key_helper_fn only forwards object_permission_id, so without this the entitlement
         # the caller sent would be dropped on the floor.
