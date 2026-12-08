@@ -48,20 +48,6 @@ proxy_config = {
       }
     },
     {
-      model_name = "gpt-5.6-terra"
-      litellm_params = {
-        model   = "openai/gpt-5.6-terra"
-        api_key = "os.environ/OPENAI_API_KEY"
-      }
-    },
-    {
-      model_name = "gpt-5.6-luna"
-      litellm_params = {
-        model   = "openai/gpt-5.6-luna"
-        api_key = "os.environ/OPENAI_API_KEY"
-      }
-    },
-    {
       model_name = "gpt-6-luna"
       litellm_params = {
         model   = "openai/gpt-6-luna"
@@ -97,43 +83,15 @@ proxy_config = {
       }
     },
     {
-      model_name = "gpt-5.6-sol"
-      litellm_params = {
-        model   = "openai/gpt-5.6-sol"
-        api_key = "os.environ/OPENAI_API_KEY"
-      }
-    },
-    {
-      model_name = "gpt-5.4"
-      litellm_params = {
-        model   = "openai/gpt-5.4"
-        api_key = "os.environ/OPENAI_API_KEY"
-      }
-    },
-    {
-      model_name = "gpt-5.4-mini"
-      litellm_params = {
-        model   = "openai/gpt-5.4-mini"
-        api_key = "os.environ/OPENAI_API_KEY"
-      }
-    },
-    {
-      model_name = "gpt-5.3-codex"
-      litellm_params = {
-        model   = "openai/gpt-5.3-codex"
-        api_key = "os.environ/OPENAI_API_KEY"
-      }
-    },
-    {
       model_name = "smart-router-technical"
       litellm_params = {
         model = "auto_router/complexity_router"
         complexity_router_config = {
           tiers = {
-            SIMPLE    = "gpt-5.6-luna"
-            MEDIUM    = "bedrock-anthropic-sonnet-5"
-            COMPLEX   = "gpt-5.6-terra"
-            REASONING = "gpt-5.6-terra"
+            SIMPLE    = "gpt-6-luna"
+            MEDIUM    = "gpt-6.1-terra"
+            COMPLEX   = "gpt-6.1-terra"
+            REASONING = "gpt-6.2-sol"
           }
         }
         complexity_router_default_model = "gpt-5.6-luna"
@@ -145,10 +103,10 @@ proxy_config = {
         model = "auto_router/complexity_router"
         complexity_router_config = {
           tiers = {
-            SIMPLE    = "gpt-5.4-mini"
-            MEDIUM    = "bedrock-anthropic-sonnet-5"
-            COMPLEX   = "gpt-5.6-terra"
-            REASONING = "gpt-5.6-terra"
+            SIMPLE    = "gpt-6-luna"
+            MEDIUM    = "gpt-6.1-terra"
+            COMPLEX   = "gpt-6.1-terra"
+            REASONING = "gpt-6.2-sol"
           }
           dimension_weights = {
             tokenCount         = 0.16
@@ -295,26 +253,14 @@ proxy_config = {
 
 bedrock_models = [
   {
-    model_name = "bedrock-zai-glm-4-7-flash"
-    model      = "bedrock/zai.glm-4.7-flash"
-  },
-  {
     model_name = "bedrock-anthropic-haiku-4.5"
     model      = "bedrock/eu.anthropic.claude-haiku-4-5-20251001-v1:0"
     model_id   = "arn:aws:bedrock:eu-central-1:751812493785:inference-profile/eu.anthropic.claude-haiku-4-5-20251001-v1:0"
   },
   {
-    model_name = "bedrock-anthropic-sonnet-5"
-    model      = "bedrock/eu.anthropic.claude-sonnet-5"
-  },
-  # {
-  #   model_name = "bedrock-anthropic-opus-4.8"
-  #   model      = "bedrock/eu.anthropic.claude-opus-4-8"
-  # },
-  {
-    model_name = "bedrock-anthropic-sonnet-5.5"
-    model      = "bedrock/eu.anthropic.claude-sonnet-5-5"
-    model_id   = "arn:aws:bedrock:eu-central-1:751812493785:inference-profile/eu.anthropic.claude-sonnet-5-5"
+    model_name = "bedrock-anthropic-sonnet-4.6"
+    model      = "bedrock/eu.anthropic.claude-sonnet-4-6"
+    model_id   = "arn:aws:bedrock:eu-central-1:751812493785:inference-profile/eu.anthropic.claude-sonnet-4-6"
   }
 ]
 
