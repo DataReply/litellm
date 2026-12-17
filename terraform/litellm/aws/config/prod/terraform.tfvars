@@ -268,22 +268,35 @@ bedrock_models = [
 gateway_extra_env = {}
 
 backend_extra_env = {
-  SMTP_HOST         = "email-smtp.eu-central-1.amazonaws.com"
-  SMTP_TLS          = "True"
-  SMTP_PORT         = "587"
-  SMTP_SENDER_EMAIL = "data.awsacccounts.management@reply.de"
-  PROXY_BASE_URL    = "https://litellm.datareply.de"
-  STORE_MODEL_IN_DB = true
-  DISABLE_ADMIN_UI  = false
+  SMTP_HOST                           = "email-smtp.eu-central-1.amazonaws.com"
+  SMTP_TLS                            = "True"
+  SMTP_PORT                           = "587"
+  SMTP_SENDER_EMAIL                   = "data.awsacccounts.management@reply.de"
+  PROXY_BASE_URL                      = "https://litellm.datareply.de"
+  STORE_MODEL_IN_DB                   = true
+  DISABLE_ADMIN_UI                    = false
+  GENERIC_AUTHORIZATION_ENDPOINT      = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/authorize"
+  GENERIC_TOKEN_ENDPOINT              = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/token"
+  GENERIC_USERINFO_ENDPOINT           = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/userInfo"
+  GENERIC_SCOPE                       = "openid email profile data-reply-sso/litellm"
+  GENERIC_USER_ID_ATTRIBUTE           = "email"
+  GENERIC_USER_EMAIL_ATTRIBUTE        = "email"
+  GENERIC_USER_DISPLAY_NAME_ATTRIBUTE = "email"
+  GENERIC_USER_FIRST_NAME_ATTRIBUTE   = "given_name"
+  GENERIC_USER_LAST_NAME_ATTRIBUTE    = "family_name"
   # MICROSOFT_CLIENT_ID     = "os.environ/MICROSOFT_ENTRA_CLIENT_ID"
   # MICROSOFT_CLIENT_SECRET = "os.environ/MICROSOFT_ENTRA_CLIENT_SECRET"
   # MICROSOFT_TENANT        = "os.environ/MICROSOFT_ENTRA_TENANT"
 }
 
 backend_extra_secrets = {
-  SMTP_USERNAME = "arn:aws:secretsmanager:eu-central-1:751812493785:secret:data-reply/litellm/smtp-username-GKDe9A"
-  SMTP_PASSWORD = "arn:aws:secretsmanager:eu-central-1:751812493785:secret:data-reply/litellm/smtp-password-AonszW"
+  SMTP_USERNAME         = "arn:aws:secretsmanager:eu-central-1:751812493785:secret:data-reply/litellm/smtp-username-GKDe9A"
+  SMTP_PASSWORD         = "arn:aws:secretsmanager:eu-central-1:751812493785:secret:data-reply/litellm/smtp-password-AonszW"
+  GENERIC_CLIENT_ID     = "arn:aws:secretsmanager:eu-central-1:241018688765:secret:data-reply-sso/app-clients/litellm-7uqghj:client_id::"
+  GENERIC_CLIENT_SECRET = "arn:aws:secretsmanager:eu-central-1:241018688765:secret:data-reply-sso/app-clients/litellm-7uqghj:client_secret::"
 }
+
+extra_secrets_kms_key_arns = ["arn:aws:kms:eu-central-1:241018688765:key/7db48869-f087-46ff-ba0e-46ae1368b005"]
 
 gateway_extra_secrets = {
   SLACK_WEBHOOK_URL = "arn:aws:secretsmanager:eu-central-1:751812493785:secret:data-reply/litellm/slack/webhook-reports-vXNOwY"

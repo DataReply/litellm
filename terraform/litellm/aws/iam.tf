@@ -62,6 +62,14 @@ data "aws_iam_policy_document" "secrets_access" {
       var.otel_headers_secret_arn == "" ? [] : [var.otel_headers_secret_arn],
     )
   }
+
+  dynamic "statement" {
+    for_each = length(var.extra_secrets_kms_key_arns) > 0 ? [1] : []
+    content {
+      actions   = ["kms:Decrypt"]
+      resources = var.extra_secrets_kms_key_arns
+    }
+  }
 }
 
 resource "aws_iam_policy" "secrets_access" {

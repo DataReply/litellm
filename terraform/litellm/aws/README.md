@@ -184,6 +184,17 @@ gateway_extra_secrets = {
 }
 ```
 
+A secret shared from another account must be referenced by its full ARN, and
+its customer-managed KMS key also has to allow the execution role. The key
+policy on the owning side is not enough on its own, so list the key here too:
+
+```hcl
+backend_extra_secrets = {
+  GENERIC_CLIENT_SECRET = "arn:aws:secretsmanager:eu-central-1:444455556666:secret:sso/app-clients/litellm-AbCdEf:client_secret::"
+}
+extra_secrets_kms_key_arns = ["arn:aws:kms:eu-central-1:444455556666:key/1234abcd-12ab-34cd-56ef-1234567890ab"]
+```
+
 To create the secret beforehand:
 
 ```bash
