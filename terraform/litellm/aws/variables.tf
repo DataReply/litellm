@@ -656,6 +656,22 @@ variable "backend_extra_secrets" {
   default     = {}
 }
 
+variable "extra_secrets_kms_key_arns" {
+  description = <<-EOT
+    Customer-managed KMS key ARNs encrypting secrets referenced in
+    gateway_extra_secrets / backend_extra_secrets. Required when a secret lives
+    in another account: the key policy there is not enough, so the task
+    execution role also needs kms:Decrypt on the key here.
+  EOT
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = alltrue([for arn in var.extra_secrets_kms_key_arns : can(regex("^arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/", arn))])
+    error_message = "extra_secrets_kms_key_arns entries must be KMS key ARNs (arn:aws:kms:<region>:<account>:key/<id>), not aliases."
+  }
+}
+
 variable "proxy_config" {
   description = <<-EOT
     LiteLLM proxy config (the contents of config.yaml). Mirrors the helm
