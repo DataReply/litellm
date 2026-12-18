@@ -265,7 +265,10 @@ bedrock_models = [
 ]
 
 # ---------- Extra env / secrets ----------
-gateway_extra_env = {}
+gateway_extra_env = {
+  NO_DOCS    = "True"
+  NO_OPENAPI = "True"
+}
 
 backend_extra_env = {
   SMTP_HOST                           = "email-smtp.eu-central-1.amazonaws.com"
@@ -275,6 +278,8 @@ backend_extra_env = {
   PROXY_BASE_URL                      = "https://litellm.datareply.de"
   STORE_MODEL_IN_DB                   = true
   DISABLE_ADMIN_UI                    = false
+  NO_DOCS                             = "True"
+  NO_OPENAPI                          = "True"
   GENERIC_AUTHORIZATION_ENDPOINT      = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/authorize"
   GENERIC_TOKEN_ENDPOINT              = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/token"
   GENERIC_USERINFO_ENDPOINT           = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/userInfo"
