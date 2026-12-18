@@ -178,7 +178,9 @@ proxy_config = {
     master_key                        = "os.environ/LITELLM_MASTER_KEY"
     database_url                      = "os.environ/DATABASE_URL"
     enforce_email_prefix_on_key_alias = true
-    disable_env_credential_login      = true
+
+    disable_env_credential_login            = true
+    disable_password_login_when_sso_enabled = true
     # key_management_system             = "aws_secret_manager"
     # key_management_settings = {
     #   hosted_keys = [
