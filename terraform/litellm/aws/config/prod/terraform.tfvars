@@ -83,6 +83,13 @@ proxy_config = {
       }
     },
     {
+      model_name = "gpt-6.3-astra"
+      litellm_params = {
+        model   = "openai/gpt-6.3-astra"
+        api_key = "os.environ/OPENAI_API_KEY"
+      }
+    },
+    {
       model_name = "smart-router-technical"
       litellm_params = {
         model = "auto_router/complexity_router"
