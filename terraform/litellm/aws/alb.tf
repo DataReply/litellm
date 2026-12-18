@@ -193,6 +193,28 @@ resource "aws_lb_listener" "https" {
   tags = local.tags
 }
 
+resource "aws_lb_listener_rule" "block_routes" {
+  listener_arn = local.rules_listener_arn
+  priority     = 5
+
+  action {
+    type = "fixed-response"
+
+    fixed_response {
+      content_type = "text/plain"
+      status_code  = "404"
+    }
+  }
+
+  condition {
+    path_pattern {
+      values = ["/routes", "/routes/"]
+    }
+  }
+
+  tags = local.tags
+}
+
 # UI exact paths (/, /favicon.ico, /ui) — priority 10.
 resource "aws_lb_listener_rule" "ui_exact" {
   listener_arn = local.rules_listener_arn
