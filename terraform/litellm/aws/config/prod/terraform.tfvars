@@ -83,6 +83,13 @@ proxy_config = {
       }
     },
     {
+      model_name = "gpt-6.3-astra"
+      litellm_params = {
+        model   = "openai/gpt-6.3-astra"
+        api_key = "os.environ/OPENAI_API_KEY"
+      }
+    },
+    {
       model_name = "smart-router-technical"
       litellm_params = {
         model = "auto_router/complexity_router"
@@ -178,7 +185,9 @@ proxy_config = {
     master_key                        = "os.environ/LITELLM_MASTER_KEY"
     database_url                      = "os.environ/DATABASE_URL"
     enforce_email_prefix_on_key_alias = true
-    disable_env_credential_login      = true
+
+    disable_env_credential_login            = true
+    disable_password_login_when_sso_enabled = true
     # key_management_system             = "aws_secret_manager"
     # key_management_settings = {
     #   hosted_keys = [
@@ -265,7 +274,10 @@ bedrock_models = [
 ]
 
 # ---------- Extra env / secrets ----------
-gateway_extra_env = {}
+gateway_extra_env = {
+  NO_DOCS    = "True"
+  NO_OPENAPI = "True"
+}
 
 backend_extra_env = {
   SMTP_HOST                           = "email-smtp.eu-central-1.amazonaws.com"
@@ -275,6 +287,8 @@ backend_extra_env = {
   PROXY_BASE_URL                      = "https://litellm.datareply.de"
   STORE_MODEL_IN_DB                   = true
   DISABLE_ADMIN_UI                    = false
+  NO_DOCS                             = "True"
+  NO_OPENAPI                          = "True"
   GENERIC_AUTHORIZATION_ENDPOINT      = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/authorize"
   GENERIC_TOKEN_ENDPOINT              = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/token"
   GENERIC_USERINFO_ENDPOINT           = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/oauth2/userInfo"
