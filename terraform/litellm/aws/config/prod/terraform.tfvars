@@ -299,7 +299,7 @@ backend_extra_env = {
   GENERIC_USER_FIRST_NAME_ATTRIBUTE   = "given_name"
   GENERIC_USER_LAST_NAME_ATTRIBUTE    = "family_name"
   AUTO_REDIRECT_UI_LOGIN_TO_SSO       = "true"
-  PROXY_LOGOUT_URL                    = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/logout?client_id=19nh02k88s10hianb089c5ngk4&logout_uri=https%3A%2F%2Flitellm.datareply.de%2Fui%2F"
+  PROXY_LOGOUT_URL                    = "https://data-reply-sso.auth.eu-central-1.amazoncognito.com/logout?client_id=19nh02k88s10hianb089c5ngk4&logout_uri=https%3A%2F%2Flitellm.datareply.de%2Flogged-out"
   # MICROSOFT_CLIENT_ID     = "os.environ/MICROSOFT_ENTRA_CLIENT_ID"
   # MICROSOFT_CLIENT_SECRET = "os.environ/MICROSOFT_ENTRA_CLIENT_SECRET"
   # MICROSOFT_TENANT        = "os.environ/MICROSOFT_ENTRA_TENANT"
