@@ -44,4 +44,22 @@ run "public_route_listing_returns_404" {
     )
     error_message = "The load balancer must return 404 for route listings."
   }
+
+  assert {
+    condition = (
+      aws_lb_listener_rule.logged_out.listener_arn == aws_lb_listener.https[0].arn &&
+      one(one(aws_lb_listener_rule.logged_out.condition).path_pattern).values == toset(["/logged-out"])
+    )
+    error_message = "The public HTTPS listener must serve the logged-out page at /logged-out."
+  }
+
+  assert {
+    condition = (
+      aws_lb_listener_rule.logged_out.priority < aws_lb_listener_rule.ui_exact.priority &&
+      one(one(aws_lb_listener_rule.logged_out.action).fixed_response).status_code == "200" &&
+      length(one(one(aws_lb_listener_rule.logged_out.action).fixed_response).message_body) <= 1024 &&
+      strcontains(one(one(aws_lb_listener_rule.logged_out.action).fixed_response).message_body, "href=\"/ui/\"")
+    )
+    error_message = "The logged-out page must be a static 200 page within the ALB body limit that links back to the UI."
+  }
 }

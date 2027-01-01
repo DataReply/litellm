@@ -215,6 +215,33 @@ resource "aws_lb_listener_rule" "block_routes" {
   tags = local.tags
 }
 
+# Landing page for IdP logout redirects. It must not live under /ui, because an
+# SSO auto-redirect there would sign the user straight back in.
+resource "aws_lb_listener_rule" "logged_out" {
+  listener_arn = local.rules_listener_arn
+  priority     = 6
+
+  action {
+    type = "fixed-response"
+
+    fixed_response {
+      content_type = "text/html"
+      status_code  = "200"
+      message_body = <<-EOT
+        <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signed out - LiteLLM</title></head><body style="font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0"><main style="text-align:center"><h1 style="font-weight:600">You are signed out</h1><p><a href="/ui/">Sign in again</a></p></main></body></html>
+      EOT
+    }
+  }
+
+  condition {
+    path_pattern {
+      values = ["/logged-out"]
+    }
+  }
+
+  tags = local.tags
+}
+
 # UI exact paths (/, /favicon.ico, /ui) — priority 10.
 resource "aws_lb_listener_rule" "ui_exact" {
   listener_arn = local.rules_listener_arn
